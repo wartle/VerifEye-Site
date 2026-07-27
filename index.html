@@ -1,314 +1,414 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VerifEye: GeoTag Camera — Turn Every Photo & Video Into Verified Proof</title>
-    <meta name="description" content="VerifEye: GeoTag Camera burns GPS coordinates, map thumbnails, addresses, and timestamps onto your photos and videos — and captures 3D scans and 360° panoramas. Verifiable proof of location, on-device.">
-    <link rel="icon" type="image/png" href="images/icons/default.png">
-    <link rel="icon" type="image/png" href="images/icons/dark.png" media="(prefers-color-scheme: dark)">
-    <link rel="apple-touch-icon" href="images/icons/default.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteStamp GPS Camera — Site-ready documentation, every capture verified</title>
+<meta name="description" content="SiteStamp GPS Camera burns GPS coordinates, a map thumbnail, address, altitude and timestamp onto your photos and videos — plus 3D scans and 360° panoramas. All on-device.">
+<meta property="og:title" content="SiteStamp GPS Camera">
+<meta property="og:description" content="GPS, address, time and a map — burned onto every photo and video. On-device, no account.">
+<meta property="og:image" content="images/og-feature.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E2032">
+<link rel="icon" type="image/png" href="images/icons/appicon.png">
+<link rel="apple-touch-icon" href="images/icons/appicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="header__inner">
-            <a href="index.html" class="header__logo" aria-label="VerifEye: GeoTag Camera — Home">
-                <img src="images/icons/default.png" alt="" width="36" height="36">
-                <span class="header__logo-text">
-                    <span class="header__logo-title">VerifEye</span>
-                    <span class="header__logo-subtitle">GeoTag Camera</span>
-                </span>
-            </a>
-            <nav class="header__nav" id="site-nav" aria-label="Primary">
-                <a href="#features">Features</a>
-                <a href="#showcase">Screenshots</a>
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="#download" class="header__cta">Download</a>
-            </nav>
-            <button class="header__hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
-    </header>
+<header class="header">
+    <div class="header__inner">
+        <a href="index.html" class="brand" aria-label="SiteStamp GPS Camera — home">
+            <img src="images/icons/appicon.png" alt="" width="36" height="36">
+            <span class="brand__text">
+                <span class="brand__name">SiteStamp</span>
+                <span class="brand__sub">GPS Camera</span>
+            </span>
+        </a>
+        <nav class="nav">
+            <a href="#features">Features</a>
+            <a href="#modules">Modules</a>
+            <a href="#showcase">Screenshots</a>
+            <a href="#pricing">Pricing</a>
+            <a href="support.html">Support</a>
+            <a href="#download" class="nav__cta">Download</a>
+        </nav>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
 
-    <!-- Hero — dark viewfinder -->
-    <section class="hero">
-        <div class="hero__grid"></div>
-        <span class="corner corner--tl"></span>
-        <span class="corner corner--tr"></span>
-        <span class="corner corner--bl"></span>
-        <span class="corner corner--br"></span>
-
-        <div class="hero__inner">
-            <div class="hero__copy">
-                <span class="hero__eyebrow"><span class="rec-dot"></span> Live · GPS Camera · Video · 3D Scan</span>
-                <h1>Turn every photo &amp; video into <span class="verified">verified</span> proof.</h1>
-                <p class="hero__subtitle">GPS coordinates, a map thumbnail, address, and timestamp — burned straight onto your photos and videos. Plus 3D scans and 360° panoramas, all processed on your device.</p>
-                <div class="hero__actions">
-                    <a href="https://apps.apple.com/ph/app/verifeye-geotag-camera/id6761422889" class="btn-appstore" aria-label="Download VerifEye: GeoTag Camera on the App Store">
-                        <img src="images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" height="50">
-                    </a>
-                    <a href="https://play.google.com/store/apps/details?id=app.wartle.verifeye" class="btn-appstore" aria-label="Get it on Google Play">
-                        <img src="images/GetItOnGooglePlay_Badge_Web_color_English.svg" alt="Get it on Google Play" height="50">
-                    </a>
-                    <a href="#showcase" class="btn btn-ghost">See it in action</a>
-                </div>
-                <div class="hero__meta">
-                    <span><b>iOS</b> &amp; <b>Android</b></span>
-                    <span><b>Free</b> to start</span>
-                    <span><b>On-device</b> · no account</span>
-                </div>
+<!-- Hero -->
+<section class="hero grid-bg">
+    <div class="glow glow--teal"></div>
+    <div class="glow glow--yellow"></div>
+    <div class="hero__inner">
+        <div>
+            <div class="hero__badge"><b>Live</b> · GPS camera · video · 3D scan</div>
+            <h1>Site-ready documentation. <em>Every capture verified.</em></h1>
+            <p class="hero__sub">GPS coordinates, a map thumbnail, address, altitude and timestamp — burned straight onto your photos and videos. Plus 3D scans and 360° panoramas, all processed on your device.</p>
+            <div class="store-badges">
+                <a href="https://apps.apple.com/ph/app/verifeye-geotag-camera/id6761422889" aria-label="Download on the App Store">
+                    <img src="images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" height="52">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=app.wartle.verifeye" aria-label="Get it on Google Play">
+                    <img src="images/GetItOnGooglePlay_Badge_Web_color_English.svg" alt="Get it on Google Play" height="52">
+                </a>
             </div>
-
-            <!-- Signature: a verified capture -->
-            <div class="capture">
-                <div class="capture__frame">
-                    <div class="capture__shot media-skeleton">
-                        <img src="images/feature.png" alt="VerifEye GeoTag Camera key art — an eye formed from a world map and a camera lens, with the tagline Capture, Locate, Verify" class="capture__img media-skeleton__img" width="1024" height="500" decoding="async">
-                        <span class="corner corner--tl"></span>
-                        <span class="corner corner--tr"></span>
-                        <span class="corner corner--bl"></span>
-                        <span class="corner corner--br"></span>
-                    </div>
-                    <div class="capture__overlay">
-                        <svg class="capture__pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c4.5-4.2 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 2.5 6.8 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                        <div class="capture__read">
-                            <div class="capture__coords"><span class="geo-num" data-to="10.3186" data-dec="4">10.3186</span>°N · <span class="geo-num" data-to="123.9057" data-dec="4">123.9057</span>°E</div>
-                            <div class="capture__sub">Cebu City, PH · ALT 17 m · 18 JUN 2026</div>
-                        </div>
-                        <span class="capture__verified"><span class="rec-dot"></span> Verified</span>
-                    </div>
-                </div>
-                <div class="capture__caption">Every capture · geotagged &amp; verified</div>
+            <div class="hero__meta">
+                <span>iOS &amp; Android</span>
+                <span>Free to start</span>
+                <span>On-device</span>
+                <span>No account</span>
             </div>
         </div>
-    </section>
-
-    <!-- Captures band -->
-    <section class="captures" id="showcase">
-        <div class="captures__inner">
-            <div class="captures__head">
-                <div>
-                    <span class="mono-label"><span class="rec-dot"></span> Actual captures</span>
-                    <h2>From capture to verified proof in seconds.</h2>
+        <div class="hero__stage">
+            <div class="chip chip--a"><i></i>9.8074° N, 123.4364° E</div>
+            <div class="chip chip--b"><i></i>ALT 79 m · ±14 m</div>
+            <div class="chip chip--c"><i></i>18 JUN 2026 · 09:41</div>
+            <div class="chip chip--verified"><i></i>VERIFIED</div>
+            <div class="hero__phone phone">
+                <div class="phone__screen">
+                    <img src="images/app/camera.png" alt="SiteStamp live viewfinder with real-time GPS coordinates, address and map thumbnail" width="620" height="1348" decoding="async">
                 </div>
-                <p>Every shot carries its own evidence — map, coordinates, address, and time, composited on-device.</p>
             </div>
-
-            <div class="shots stagger-children">
-                <figure class="shot fade-in">
-                    <div class="shot__frame media-skeleton">
-                        <img src="images/screenshots/screenshot-1.png" alt="VerifEye live viewfinder with real-time GPS coordinates" class="media-skeleton__img" width="600" height="1303" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption class="shot__strip">
-                        <span class="idx">01</span> <span class="name">Camera View</span> <span>· live viewfinder, real-time GPS</span>
-                    </figcaption>
-                </figure>
-                <figure class="shot fade-in">
-                    <div class="shot__frame media-skeleton">
-                        <img src="images/screenshots/screenshot-2.png" alt="Photo detail with map overlay, coordinates, address, and altitude" class="media-skeleton__img" width="600" height="1303" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption class="shot__strip">
-                        <span class="idx">02</span> <span class="name">Photo Detail</span> <span>· map, coordinates, address</span>
-                    </figcaption>
-                </figure>
-                <figure class="shot fade-in">
-                    <div class="shot__frame media-skeleton">
-                        <img src="images/screenshots/screenshot-3.png" alt="Capture location opened in Apple Maps" class="media-skeleton__img" width="600" height="1303" loading="lazy" decoding="async">
-                    </div>
-                    <figcaption class="shot__strip">
-                        <span class="idx">03</span> <span class="name">Maps Handoff</span> <span>· open any location in Maps</span>
-                    </figcaption>
-                </figure>
-            </div>
-        </div>
-    </section>
-
-    <!-- Trust strip -->
-    <div class="trust">
-        <div class="trust__inner">
-            <div class="stat"><div class="stat__num">100%</div><div class="stat__label">On-device</div></div>
-            <div class="stat"><div class="stat__num">0</div><div class="stat__label">Accounts</div></div>
-            <div class="stat"><div class="stat__num">0</div><div class="stat__label">Trackers</div></div>
-            <div class="stat"><div class="stat__num">4</div><div class="stat__label">GPS formats</div></div>
         </div>
     </div>
+</section>
 
-    <!-- Features -->
-    <section class="section features" id="features">
-        <div class="container">
-            <div class="section__head section__head--center fade-in">
-                <span class="mono-label mono-label--center">The toolkit</span>
-                <h2>Everything you need to verify location</h2>
-                <p>One camera that records where, when, and what — in a form no one can question.</p>
+<!-- Stats -->
+<section class="stats">
+    <div class="stats__grid">
+        <div class="stat"><div class="stat__num">100<span>%</span></div><div class="stat__label">On-device</div></div>
+        <div class="stat"><div class="stat__num">0</div><div class="stat__label">Accounts</div></div>
+        <div class="stat"><div class="stat__num">0</div><div class="stat__label">Trackers</div></div>
+        <div class="stat"><div class="stat__num">4</div><div class="stat__label">GPS formats</div></div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">The toolkit</span>
+            <h2>Everything you need to verify location</h2>
+            <p>One camera that records where, when and what — in a form no one can question.</p>
+        </div>
+        <div class="features stagger">
+            <div class="card card--accent reveal">
+                <span class="card__num">01</span>
+                <h3>Location verification</h3>
+                <p>Every capture carries a map snapshot and GPS coordinates in your preferred format — decimal, degrees &amp; minutes, DMS or Plus Codes — plus address, altitude and timestamp.</p>
             </div>
-            <div class="features__grid stagger-children">
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4.5-4.2 7-7.6 7-11a7 7 0 1 0-14 0c0 3.4 2.5 6.8 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-                        <span class="feature-card__idx">01</span>
-                    </div>
-                    <h3>Location Verification</h3>
-                    <p>Every capture carries a map snapshot and GPS coordinates in your preferred format — decimal, degrees &amp; minutes, DMS, or Plus Codes — plus address, altitude, and timestamp.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="m16 10.5 5-2.5v8l-5-2.5z"/><circle cx="7" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></span>
-                        <span class="feature-card__idx">02</span>
-                    </div>
-                    <h3>GPS Video Recording</h3>
-                    <p>Record video with the live location overlay burned right in, and export the full GPS track as GPX, CSV, or KML. Stabilization modes and HDR (HLG) capture included.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6 20.5 7.3v9.4L12 21.4 3.5 16.7V7.3z"/><path d="M3.7 7.4 12 12l8.3-4.6"/><path d="M12 12v9.4"/></svg></span>
-                        <span class="feature-card__idx">03</span>
-                    </div>
-                    <h3>3D &amp; LiDAR Scanning</h3>
-                    <p>Scan rooms with LiDAR or objects via photogrammetry. Get floor area and volume metrics, re-walk the result in a 6-DoF viewer, and export USDZ or PLY.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/></svg></span>
-                        <span class="feature-card__idx">04</span>
-                    </div>
-                    <h3>360° PhotoSphere</h3>
-                    <p>Stitch a full equirectangular panorama from high-resolution tiles, then explore it by drag or gyro. Export a geotagged Tiny Planet straight from any sphere.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.3" y="3.3" width="11.4" height="11.4" rx="2"/><rect x="9.3" y="9.3" width="11.4" height="11.4" rx="2"/></svg></span>
-                        <span class="feature-card__idx">05</span>
-                    </div>
-                    <h3>Customizable Overlays</h3>
-                    <p>Choose exactly what appears: GPS, address, date &amp; time, altitude, pressure, weather, timezone, and a custom note. Strip or floating panel — plus your own logo in any corner.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6.5" width="19" height="13" rx="2.5"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6.5 9.8 4.5h4.4l1.3 2"/></svg></span>
-                        <span class="feature-card__idx">06</span>
-                    </div>
-                    <h3>Full Camera Control</h3>
-                    <p>Multi-lens support, dual-camera picture-in-picture, tap to focus, flash modes, shutter timer, 8 white-balance presets, and front/back switching.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.3" y="3.3" width="7" height="7" rx="1.4"/><rect x="13.7" y="3.3" width="7" height="7" rx="1.4"/><rect x="3.3" y="13.7" width="7" height="7" rx="1.4"/><rect x="13.7" y="13.7" width="7" height="7" rx="1.4"/></svg></span>
-                        <span class="feature-card__idx">07</span>
-                    </div>
-                    <h3>Unified Gallery &amp; Albums</h3>
-                    <p>Photos, videos, and 3D scans land in one chronological gallery. Organize into albums, multi-select, share in bulk, or open any location in Maps.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 18.5a4 4 0 0 1-.4-7.98 5.2 5.2 0 0 1 10.06 1.2A3.6 3.6 0 0 1 16.5 18.5z"/><path d="m9.8 14 2.2-2.2 2.2 2.2"/><path d="M12 11.8v5"/></svg></span>
-                        <span class="feature-card__idx">08</span>
-                    </div>
-                    <h3>Cloud Sync &amp; Offline Maps</h3>
-                    <p>On iPhone and iPad, optionally sync your library through your own private iCloud Drive. On any device, pre-download map tiles so the geotag minimap keeps rendering with no signal.</p>
-                </article>
-
-                <article class="feature-card fade-in">
-                    <div class="feature-card__top">
-                        <span class="feature-card__icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 5 5.5v5.2c0 4.4 3 7.6 7 8.9 4-1.3 7-4.5 7-8.9V5.5z"/><path d="m9.2 11.7 1.9 1.9 3.7-3.9"/></svg></span>
-                        <span class="feature-card__idx">09</span>
-                    </div>
-                    <h3>Privacy First</h3>
-                    <p>Capture and compositing happen on-device. No accounts, no third-party tracking — and optional sync stays inside your own iCloud, never our servers.</p>
-                </article>
-
+            <div class="card reveal">
+                <span class="card__num">02</span>
+                <h3>GPS video recording</h3>
+                <p>Record video with the live location overlay burned right in, and export the full GPS track as GPX, CSV or KML. Stabilisation modes and HDR (HLG) capture included.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">03</span>
+                <h3>3D &amp; LiDAR scanning</h3>
+                <p>Scan rooms with LiDAR or objects via photogrammetry. Get floor area and volume metrics, re-walk the result in a 6-DoF viewer, and export USDZ or PLY.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">04</span>
+                <h3>360° PhotoSphere</h3>
+                <p>Stitch a full equirectangular panorama from high-resolution tiles, then explore it by drag or gyro. Export a geotagged Tiny Planet straight from any sphere.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">05</span>
+                <h3>Customisable overlays</h3>
+                <p>Choose exactly what appears: GPS, address, date &amp; time, altitude, pressure, weather, timezone and a custom note. Strip or floating panel — plus your own logo in any corner.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">06</span>
+                <h3>Full camera control</h3>
+                <p>Multi-lens support, dual-camera picture-in-picture, tap to focus, flash modes, shutter timer, 8 white-balance presets and front/back switching.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">07</span>
+                <h3>Unified gallery &amp; albums</h3>
+                <p>Photos, videos and 3D scans land in one chronological gallery. Organise into albums, multi-select, share in bulk, or open any location in Maps.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">08</span>
+                <h3>Cloud sync &amp; offline maps</h3>
+                <p>On iPhone and iPad, optionally sync your library through your own private iCloud Drive. On any device, pre-download map tiles so the geotag minimap keeps rendering with no signal.</p>
+            </div>
+            <div class="card reveal">
+                <span class="card__num">09</span>
+                <h3>Privacy first</h3>
+                <p>Capture and compositing happen on-device. No accounts, no third-party tracking — and optional sync stays inside your own iCloud, never our servers.</p>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Use cases -->
-    <section class="section use-cases">
-        <div class="container">
-            <div class="section__head fade-in">
-                <span class="mono-label">Deployed in the field</span>
-                <h2>Built for professionals</h2>
-                <p>Photos that speak for themselves — no one can question where or when the shot was taken.</p>
-            </div>
-            <div class="use-cases__grid fade-in">
-                <span class="use-tag">Construction &amp; Job Sites</span>
-                <span class="use-tag">Property Surveying</span>
-                <span class="use-tag">Insurance Documentation</span>
-                <span class="use-tag">Field Reporting</span>
-                <span class="use-tag">Delivery Verification</span>
-                <span class="use-tag">Environmental Monitoring</span>
-                <span class="use-tag">Real Estate &amp; Listings</span>
-                <span class="use-tag">Inspections &amp; Audits</span>
-            </div>
+<!-- Modules -->
+<section class="section on-dark grid-bg" id="modules">
+    <div class="glow glow--teal" style="width:760px;height:760px;top:-320px;right:-260px"></div>
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Beyond the photo</span>
+            <h2 style="color:#fff">Three capture modules, one library</h2>
+            <p>Switch modes in the viewfinder. Everything lands in the same gallery with the same location record.</p>
         </div>
-    </section>
 
-    <!-- Proof manifesto -->
-    <section class="section proof">
-        <div class="container proof__inner fade-in">
-            <span class="mono-label mono-label--center">The principle</span>
-            <p class="proof__quote">Capture and compositing happen <em>on your device</em>. No accounts, no servers — no one standing between you and the proof.</p>
-            <span class="proof__seal">
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 5 5.5v5.2c0 4.4 3 7.6 7 8.9 4-1.3 7-4.5 7-8.9V5.5z"/><path d="m9.2 11.7 1.9 1.9 3.7-3.9"/></svg>
-                On-device · privacy-first
-            </span>
-        </div>
-    </section>
-
-    <!-- CTA — dark viewfinder bookend -->
-    <section class="cta" id="download">
-        <div class="hero__grid"></div>
-        <span class="corner corner--tl"></span>
-        <span class="corner corner--tr"></span>
-        <span class="corner corner--bl"></span>
-        <span class="corner corner--br"></span>
-        <div class="cta__inner fade-in">
-            <span class="mono-label mono-label--center"><span class="rec-dot"></span> Ready when you are</span>
-            <h2>Start turning photos into proof.</h2>
-            <p>Free to download. No account required.</p>
-            <div class="cta__badges">
-                <a href="https://apps.apple.com/ph/app/verifeye-geotag-camera/id6761422889" class="btn-appstore" aria-label="Download VerifEye: GeoTag Camera on the App Store">
-                    <img src="images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" height="50">
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=app.wartle.verifeye" class="btn-appstore" aria-label="Get it on Google Play">
-                    <img src="images/GetItOnGooglePlay_Badge_Web_color_English.svg" alt="Get it on Google Play" height="50">
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer__inner">
+        <div class="module reveal">
             <div>
-                <div class="footer__coords"><span class="rec-dot"></span> 10.3186°N · 123.9057°E · VERIFEYE</div>
-                <p class="footer__copy">&copy; 2026 Walter S. All rights reserved.</p>
+                <span class="eyebrow">Module 01 · Video</span>
+                <h2>Record the walk-through, not just the frame</h2>
+                <p>The location strip is composited into the video itself, so the proof survives re-encoding, sharing and export.</p>
+                <ul>
+                    <li>Live overlay burned into the recording</li>
+                    <li>GPS track exported as GPX, CSV or KML</li>
+                    <li>Configurable track interval — every 1s to 10s</li>
+                    <li>10-bit HLG BT.2020 HDR capture with HEVC</li>
+                    <li>Optional microphone audio, stabilisation modes</li>
+                </ul>
             </div>
-            <div class="footer__links">
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="privacy.html">Privacy Policy</a>
+            <div class="module__media">
+                <div class="phone">
+                    <div class="phone__screen">
+                        <img src="images/app/night.png" alt="Video mode viewfinder with the live location overlay" width="620" height="1348" loading="lazy" decoding="async">
+                    </div>
+                </div>
             </div>
         </div>
-    </footer>
 
-    <script src="js/main.js"></script>
+        <div class="module module--flip reveal">
+            <div>
+                <span class="eyebrow">Module 02 · 3D &amp; LiDAR</span>
+                <h2>Measure the site while you document it</h2>
+                <p>Room scans via LiDAR, object scans via photogrammetry — each one geotagged and timestamped like every other capture.</p>
+                <ul>
+                    <li>Floor area and volume metrics</li>
+                    <li>6-DoF viewer to re-walk the scan</li>
+                    <li>Export USDZ or PLY</li>
+                    <li>Point count and capture location on every scan</li>
+                </ul>
+            </div>
+            <div class="module__media">
+                <div class="phone">
+                    <div class="phone__screen">
+                        <img src="images/app/scan.png" alt="3D object scan viewer" width="620" height="1348" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="module reveal">
+            <div>
+                <span class="eyebrow">Module 03 · 360°</span>
+                <h2>Stand inside the whole location</h2>
+                <p>Capture high-resolution tiles, stitch them into a full equirectangular sphere, then explore it by drag or gyro.</p>
+                <ul>
+                    <li>Full equirectangular panorama</li>
+                    <li>Drag or gyroscope navigation</li>
+                    <li>Geotagged Tiny Planet export</li>
+                    <li>Saved into the same unified gallery</li>
+                </ul>
+            </div>
+            <div class="module__media">
+                <div class="phone">
+                    <div class="phone__screen">
+                        <img src="images/app/gallery.png" alt="Unified gallery filtered to 3D scans" width="620" height="1348" loading="lazy" decoding="async">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Showcase -->
+<section class="section" id="showcase">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Actual captures</span>
+            <h2>From capture to verified proof in seconds</h2>
+            <p>Every shot carries its own evidence — map, coordinates, address and time, composited on-device.</p>
+        </div>
+    </div>
+    <div class="showcase__rail reveal">
+        <figure><img src="images/store/02.png" alt="Live viewfinder with real-time GPS" width="600" height="1300" loading="lazy" decoding="async"><figcaption>01 · Live viewfinder</figcaption></figure>
+        <figure><img src="images/store/03.png" alt="Photo detail with map, coordinates and address" width="600" height="1300" loading="lazy" decoding="async"><figcaption>02 · Photo detail</figcaption></figure>
+        <figure><img src="images/store/05.png" alt="Capture location opened in Maps" width="600" height="1300" loading="lazy" decoding="async"><figcaption>03 · Maps handoff</figcaption></figure>
+        <figure><img src="images/store/04.png" alt="3D and LiDAR scanning" width="600" height="1300" loading="lazy" decoding="async"><figcaption>04 · 3D &amp; LiDAR</figcaption></figure>
+        <figure><img src="images/store/06.png" alt="Multi-lens camera control" width="600" height="1300" loading="lazy" decoding="async"><figcaption>05 · Camera control</figcaption></figure>
+        <figure><img src="images/store/01.png" alt="SiteStamp GPS Camera" width="600" height="1300" loading="lazy" decoding="async"><figcaption>06 · SiteStamp</figcaption></figure>
+    </div>
+</section>
+
+<!-- Use cases -->
+<section class="section on-dark grid-bg">
+    <div class="glow glow--yellow" style="width:700px;height:700px;left:-260px;bottom:-300px"></div>
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Deployed in the field</span>
+            <h2 style="color:#fff">Built for professionals</h2>
+            <p>Photos that speak for themselves — no one can question where or when the shot was taken.</p>
+        </div>
+        <div class="tags reveal">
+            <span class="tag">Construction &amp; job sites</span>
+            <span class="tag">Property surveying</span>
+            <span class="tag">Insurance documentation</span>
+            <span class="tag">Field reporting</span>
+            <span class="tag">Delivery verification</span>
+            <span class="tag">Environmental monitoring</span>
+            <span class="tag">Real estate &amp; listings</span>
+            <span class="tag">Inspections &amp; audits</span>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="pricing">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">Pricing</span>
+            <h2>Free to start. Pro when you need it.</h2>
+            <p>The camera, the overlay and the gallery are free forever. Pro unlocks branding, pro capture and sync.</p>
+        </div>
+        <div class="plans stagger">
+            <div class="plan plan--free reveal">
+                <div class="plan__tier">Free</div>
+                <div class="plan__price">$0</div>
+                <p class="plan__note">No account required.</p>
+                <ul>
+                    <li>Photo capture with live location overlay</li>
+                    <li>Coordinates, address, date &amp; time, map, altitude, weather</li>
+                    <li>Four coordinate formats</li>
+                    <li>Strip or floating overlay layout</li>
+                    <li>Unified gallery, albums and bulk share</li>
+                    <li>Open any capture in Maps</li>
+                </ul>
+                <a href="#download" class="btn btn--ghost">Download free</a>
+            </div>
+            <div class="plan plan--pro reveal">
+                <div class="plan__tier">Pro · 7-day free trial</div>
+                <div class="plan__price">Everything, unlocked</div>
+                <p class="plan__note">Subscription — current price shown in-app.</p>
+                <ul>
+                    <li>Your own logo and app-name badge on every capture</li>
+                    <li>Pro photo capture — HDR gain map and multi-frame fusion</li>
+                    <li>Dual-camera picture-in-picture for photos</li>
+                    <li>Pressure, timezone and custom-note overlay fields</li>
+                    <li>Private iCloud Drive sync across your devices</li>
+                    <li>Alternate app icons</li>
+                </ul>
+                <a href="#download" class="btn btn--primary">Start free trial</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials (placeholders) -->
+<section class="section section--tight on-dark">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">From the field</span>
+            <h2 style="color:#fff">What users say</h2>
+            <p>Placeholder block — drop in real quotes once you have review permission.</p>
+        </div>
+        <div class="quotes stagger">
+            <div class="quote reveal">
+                <div class="quote__mark">Quote 01</div>
+                <p>Replace with a real review — ideally one that names the workflow it replaced.</p>
+                <div class="quote__who">Name · Role · Company</div>
+            </div>
+            <div class="quote reveal">
+                <div class="quote__mark">Quote 02</div>
+                <p>Replace with a real review — ideally one about disputes or claims being settled.</p>
+                <div class="quote__who">Name · Role · Company</div>
+            </div>
+            <div class="quote reveal">
+                <div class="quote__mark">Quote 03</div>
+                <p>Replace with a real review — ideally one from a different industry to the first two.</p>
+                <div class="quote__who">Name · Role · Company</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+    <div class="container--narrow">
+        <div class="section-head reveal">
+            <span class="eyebrow">FAQ</span>
+            <h2>Questions, answered</h2>
+        </div>
+        <div class="faq reveal">
+            <details>
+                <summary>What gets stamped onto a capture?</summary>
+                <p>GPS coordinates, a reverse-geocoded address, a map thumbnail, date and time, altitude, GPS accuracy, barometric pressure, weather, timezone and a custom note. You choose exactly which fields appear, and whether they sit in a strip or a floating panel.</p>
+            </details>
+            <details>
+                <summary>Are my photos uploaded anywhere?</summary>
+                <p>No. Capture and compositing happen entirely on your device, with no account and no third-party tracking. iCloud Drive sync is optional and, when enabled, stays inside your own iCloud — never our servers.</p>
+            </details>
+            <details>
+                <summary>Which coordinate formats are supported?</summary>
+                <p>Four: decimal degrees, degrees and decimal minutes, full DMS notation, and Plus Codes for universal location sharing.</p>
+            </details>
+            <details>
+                <summary>Does it work without a signal?</summary>
+                <p>Yes. GPS itself needs no data connection, and you can pre-download map tiles so the geotag minimap keeps rendering offline. Addresses are geocoded when a connection returns, and can be edited afterwards.</p>
+            </details>
+            <details>
+                <summary>Can I export the GPS track from a video?</summary>
+                <p>Yes. Videos save a GPS track alongside the clip, exportable as GPX, CSV or KML. The sampling interval is configurable from every second up to every ten seconds.</p>
+            </details>
+            <details>
+                <summary>What do I need for 3D scanning?</summary>
+                <p>Room scanning uses LiDAR, so it needs a LiDAR-equipped device. Object scanning uses photogrammetry and works more widely. Both export USDZ or PLY and report area and volume metrics.</p>
+            </details>
+            <details>
+                <summary>Can I add my company logo?</summary>
+                <p>Yes, with Pro. Upload a logo in overlay settings and place it in any corner, alongside an optional app-name badge and custom note.</p>
+            </details>
+            <details>
+                <summary>Which platforms are supported?</summary>
+                <p>iPhone, iPad and Android. iCloud Drive sync is an Apple-platform feature; Android captures save into DCIM/VerifEye on the device.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="section on-dark grid-bg cta" id="download">
+    <div class="glow glow--teal" style="width:820px;height:820px;top:-340px;left:-280px"></div>
+    <div class="glow glow--yellow" style="width:760px;height:760px;right:-300px;bottom:-320px"></div>
+    <div class="container">
+        <div class="reveal">
+            <span class="eyebrow">Ready when you are</span>
+            <h2>Start turning captures into proof</h2>
+            <p>Free to download. No account required.</p>
+            <div class="store-badges">
+                <a href="https://apps.apple.com/ph/app/verifeye-geotag-camera/id6761422889" aria-label="Download on the App Store">
+                    <img src="images/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" height="52">
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=app.wartle.verifeye" aria-label="Get it on Google Play">
+                    <img src="images/GetItOnGooglePlay_Badge_Web_color_English.svg" alt="Get it on Google Play" height="52">
+                </a>
+            </div>
+            <p class="cta__coords">10.3186°N · 123.9057°E · SITESTAMP</p>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__inner">
+        <p>&copy; 2026 Walter S. All rights reserved.</p>
+        <div class="footer__links">
+            <a href="support.html">Support</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

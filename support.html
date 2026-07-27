@@ -1,150 +1,130 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support — VerifEye: GeoTag Camera</title>
-    <meta name="description" content="Get help with VerifEye. Find answers to frequently asked questions or contact our support team.">
-    <link rel="icon" type="image/png" href="images/icons/default.png">
-    <link rel="icon" type="image/png" href="images/icons/dark.png" media="(prefers-color-scheme: dark)">
-    <link rel="apple-touch-icon" href="images/icons/default.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — SiteStamp GPS Camera</title>
+<meta name="description" content="Get help with SiteStamp GPS Camera. Answers to common questions, or reach the team directly.">
+<meta name="theme-color" content="#0E2032">
+<link rel="icon" type="image/png" href="images/icons/appicon.png">
+<link rel="apple-touch-icon" href="images/icons/appicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="header__inner">
-            <a href="index.html" class="header__logo" aria-label="VerifEye: GeoTag Camera — Home">
-                <img src="images/icons/default.png" alt="" width="36" height="36">
-                <span class="header__logo-text">
-                    <span class="header__logo-title">VerifEye</span>
-                    <span class="header__logo-subtitle">GeoTag Camera</span>
-                </span>
-            </a>
-            <nav class="header__nav" id="site-nav" aria-label="Primary">
-                <a href="index.html#features">Features</a>
-                <a href="index.html#showcase">Screenshots</a>
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="index.html#download" class="header__cta">Download</a>
-            </nav>
-            <button class="header__hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<header class="header">
+    <div class="header__inner">
+        <a href="index.html" class="brand" aria-label="SiteStamp GPS Camera — home">
+            <img src="images/icons/appicon.png" alt="" width="36" height="36">
+            <span class="brand__text">
+                <span class="brand__name">SiteStamp</span>
+                <span class="brand__sub">GPS Camera</span>
+            </span>
+        </a>
+        <nav class="nav">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#modules">Modules</a>
+            <a href="index.html#showcase">Screenshots</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="support.html">Support</a>
+            <a href="index.html#download" class="nav__cta">Download</a>
+        </nav>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="glow glow--teal"></div>
+    <div class="container">
+        <span class="eyebrow" style="color:var(--yellow);position:relative;z-index:2">Support</span>
+        <h1>How can we help?</h1>
+        <p>Most answers are below. If yours isn't, email us and we'll come back within 24–48 hours.</p>
+        <div class="rule"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container--narrow">
+
+        <div class="callout reveal">
+            <h2>Get in touch</h2>
+            <p>Have a question or running into an issue? Email <strong style="color:#fff">support@wartle.app</strong> and we'll get back to you within 24–48 hours.</p>
+            <p style="margin-top:10px">Reporting a bug? Include your device model, OS version, and what you expected versus what happened. Screenshots always help.</p>
+            <a href="mailto:support@wartle.app" class="btn btn--primary">Email support</a>
         </div>
-    </header>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="page-header__grid"></div>
-        <span class="corner corner--tl"></span>
-        <span class="corner corner--tr"></span>
-        <span class="corner corner--bl"></span>
-        <span class="corner corner--br"></span>
-        <div class="page-header__inner">
-            <span class="mono-label">Support</span>
-            <h1>How can we help?</h1>
-            <p>Answers to common questions — or a direct line to us</p>
-        </div>
-    </section>
-
-    <!-- Content -->
-    <section class="section page-body">
-        <div class="container--narrow">
-
-            <!-- Contact Card -->
-            <div class="content-card contact-card fade-in">
-                <h2>Get in touch</h2>
-                <p>Have a question or running into an issue? We're here to help.</p>
-                <p>Email us at <strong>support@wartle.app</strong> and we'll get back to you within 24–48 hours.</p>
-                <a href="mailto:support@wartle.app" class="btn btn-primary">Email support</a>
-            </div>
-
-            <!-- FAQ -->
-            <div class="content-card fade-in">
-                <h2>Frequently asked questions</h2>
-
-                <div class="faq-item">
-                    <h3><span class="q">01</span> What location data does VerifEye add to my captures?</h3>
-                    <p>VerifEye can overlay GPS coordinates, a reverse-geocoded address, a map thumbnail, date and time, altitude, barometric pressure, current weather, GPS accuracy, Plus Code, timezone, and a custom note or hashtag — on both photos and videos. You choose exactly which data appears.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">02</span> Can I customize how the overlay looks?</h3>
-                    <p>Yes. You can choose between a clean strip below the photo or a floating overlay panel. You can also pick which data fields to include, select coordinate formats (decimal, degrees &amp; minutes, DMS, or Plus Codes), and choose date/time formats. You can even add your own logo in any corner.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">03</span> Can I record video with the location overlay?</h3>
-                    <p>Yes. VerifEye records video with the live GPS overlay burned directly into the footage, and it logs the full location track for the clip — exportable as GPX, CSV, or KML. You can also choose a video stabilization mode and capture in HDR.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">04</span> What do the 3D Scan and 360° features do?</h3>
-                    <p>On supported iPhones, VerifEye captures 3D scans — LiDAR room scans or photogrammetry object scans — with floor-area and volume metrics and USDZ / PLY export. The 360° PhotoSphere mode stitches a full panorama you can explore by drag or gyro, and export as a geotagged Tiny Planet.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">05</span> Does VerifEye upload my photos to the cloud?</h3>
-                    <p>Capture and overlay compositing happen entirely on your device, and there are no accounts or sign-ins. On iPhone and iPad, cloud sync is an optional, off-by-default feature that syncs your library through your own private iCloud Drive — never our servers. The Android version keeps everything on the device. See our <a href="privacy.html">Privacy Policy</a> for the full detail.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">06</span> What GPS coordinate formats are supported?</h3>
-                    <p>VerifEye supports four formats: decimal degrees (e.g., 10.3186, 123.9057), degrees and decimal minutes, full DMS notation (degrees, minutes, seconds), and Plus Codes for universal location sharing.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">07</span> Which devices are supported?</h3>
-                    <p>VerifEye runs on iPhone (App Store) and Android (Google Play). Multi-lens features (ultra-wide, telephoto) need a device that has those lenses, and LiDAR room scanning requires a Pro iPhone with a LiDAR sensor.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">08</span> Is VerifEye free? What does Pro unlock?</h3>
-                    <p>The core geotag photo camera is free. Premium capabilities — GPS video recording, 3D / LiDAR scanning, 360° photos, iCloud sync (iOS), and offline maps — are available through a Pro subscription, and several modules can also be unlocked individually as one-time purchases.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">09</span> How do I add my company logo?</h3>
-                    <p>In the overlay settings, you can select an image from your photo library to use as a logo or branding mark. You can position it in any corner of the photo.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">10</span> Can I organize my captures into albums?</h3>
-                    <p>Yes. Photos, videos, and 3D scans share one unified gallery, and you can create albums to keep projects, job sites, or assignments separate. Browse in a grid, multi-select, share in bulk, or open any location directly in Maps.</p>
-                </div>
-
-                <div class="faq-item">
-                    <h3><span class="q">11</span> How accurate is the GPS data?</h3>
-                    <p>VerifEye uses your device's built-in GPS hardware. Accuracy depends on your environment — typically within a few meters outdoors. The GPS accuracy value is displayed on the overlay so you can verify precision for each shot.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer__inner">
-            <div>
-                <div class="footer__coords"><span class="rec-dot"></span> 10.3186°N · 123.9057°E · VERIFEYE</div>
-                <p class="footer__copy">&copy; 2026 Walter S. All rights reserved.</p>
-            </div>
-            <div class="footer__links">
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="privacy.html">Privacy Policy</a>
+        <div class="prose-card reveal">
+            <h2>Frequently asked questions</h2>
+            <div class="faq" style="margin-top:20px">
+                <details>
+                    <summary>What location data can be stamped onto a capture?</summary>
+                    <p>GPS coordinates, a reverse-geocoded address, a map thumbnail, date and time, altitude, GPS accuracy, barometric pressure, weather, timezone, and a custom note or hashtag. You choose exactly which fields appear.</p>
+                </details>
+                <details>
+                    <summary>Can I customise how the overlay looks?</summary>
+                    <p>Yes. Choose a clean strip or a floating overlay panel, pick which fields to include, select a coordinate format (decimal, degrees &amp; minutes, DMS or Plus Codes), and set the date and time format. With Pro you can also place your own logo in any corner and show an app-name badge.</p>
+                </details>
+                <details>
+                    <summary>Does SiteStamp upload my photos to the cloud?</summary>
+                    <p>No. Capture and compositing happen entirely on your device. There are no accounts, no sign-ins and no third-party tracking. iCloud Drive sync is optional and, when enabled, stays inside your own iCloud — it never passes through our servers.</p>
+                </details>
+                <details>
+                    <summary>What GPS coordinate formats are supported?</summary>
+                    <p>Four: decimal degrees (e.g. 10.3186, 123.9057), degrees and decimal minutes, full DMS notation, and Plus Codes for universal location sharing.</p>
+                </details>
+                <details>
+                    <summary>Which devices are supported?</summary>
+                    <p>iPhone, iPad and Android devices with GPS. Multi-lens features depend on the lenses your device has. LiDAR room scanning requires a LiDAR-equipped device; object scanning uses photogrammetry and works more widely.</p>
+                </details>
+                <details>
+                    <summary>How do I record video with the overlay?</summary>
+                    <p>Switch to Video in the viewfinder. The live location strip is composited into the recording itself. A GPS track is saved alongside each clip and can be exported as GPX, CSV or KML — the sampling interval is configurable from every second up to every ten seconds.</p>
+                </details>
+                <details>
+                    <summary>Can I use it with no signal?</summary>
+                    <p>Yes. GPS needs no data connection. Pre-download map tiles in Settings → Offline Maps so the minimap keeps rendering offline. Addresses are geocoded when a connection returns, and can be edited and re-rendered afterwards.</p>
+                </details>
+                <details>
+                    <summary>How do I add my company logo?</summary>
+                    <p>In overlay settings, upload a logo image and choose which corner it sits in. Logo branding and the app-name badge are Pro features.</p>
+                </details>
+                <details>
+                    <summary>Can I organise captures into albums?</summary>
+                    <p>Yes. Photos, videos and 3D scans all land in one chronological gallery. Filter by type, create albums to keep job sites separate, multi-select and share in bulk, or open any capture's location in Maps.</p>
+                </details>
+                <details>
+                    <summary>How accurate is the GPS data?</summary>
+                    <p>SiteStamp uses your device's built-in GPS hardware — typically within a few metres outdoors. The accuracy value can be shown on the overlay so you can verify precision for each shot.</p>
+                </details>
+                <details>
+                    <summary>What happens to my captures if I stop paying for Pro?</summary>
+                    <p>Existing captures keep their burned-in overlay — the pixels are already written. Pro-only options simply stop being available for new captures.</p>
+                </details>
             </div>
         </div>
-    </footer>
 
-    <script src="js/main.js"></script>
+        <div class="prose-card reveal">
+            <h2>Still stuck?</h2>
+            <p>Head to the <a href="contact.html">contact page</a> for what to include in a bug report or feature request, or read the <a href="privacy.html">privacy policy</a> for exactly what the app does and doesn't touch.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__inner">
+        <p>&copy; 2026 Walter S. All rights reserved.</p>
+        <div class="footer__links">
+            <a href="support.html">Support</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
+        </div>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
 </body>
 </html>

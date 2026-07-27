@@ -1,167 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy — VerifEye: GeoTag Camera</title>
-    <meta name="description" content="VerifEye privacy policy. Capture and compositing happen on-device. Optional sync stays inside your own private iCloud.">
-    <link rel="icon" type="image/png" href="images/icons/default.png">
-    <link rel="icon" type="image/png" href="images/icons/dark.png" media="(prefers-color-scheme: dark)">
-    <link rel="apple-touch-icon" href="images/icons/default.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap">
-    <link rel="stylesheet" href="css/styles.css">
-    <script>document.documentElement.classList.add('js');</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — SiteStamp GPS Camera</title>
+<meta name="description" content="SiteStamp GPS Camera privacy policy. Capture and compositing happen on-device; optional sync stays inside your own iCloud.">
+<meta name="theme-color" content="#0E2032">
+<link rel="icon" type="image/png" href="images/icons/appicon.png">
+<link rel="apple-touch-icon" href="images/icons/appicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header class="header">
-        <div class="header__inner">
-            <a href="index.html" class="header__logo" aria-label="VerifEye: GeoTag Camera — Home">
-                <img src="images/icons/default.png" alt="" width="36" height="36">
-                <span class="header__logo-text">
-                    <span class="header__logo-title">VerifEye</span>
-                    <span class="header__logo-subtitle">GeoTag Camera</span>
-                </span>
-            </a>
-            <nav class="header__nav" id="site-nav" aria-label="Primary">
-                <a href="index.html#features">Features</a>
-                <a href="index.html#showcase">Screenshots</a>
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="index.html#download" class="header__cta">Download</a>
-            </nav>
-            <button class="header__hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+<header class="header">
+    <div class="header__inner">
+        <a href="index.html" class="brand" aria-label="SiteStamp GPS Camera — home">
+            <img src="images/icons/appicon.png" alt="" width="36" height="36">
+            <span class="brand__text">
+                <span class="brand__name">SiteStamp</span>
+                <span class="brand__sub">GPS Camera</span>
+            </span>
+        </a>
+        <nav class="nav">
+            <a href="index.html#features">Features</a>
+            <a href="index.html#modules">Modules</a>
+            <a href="index.html#showcase">Screenshots</a>
+            <a href="index.html#pricing">Pricing</a>
+            <a href="support.html">Support</a>
+            <a href="index.html#download" class="nav__cta">Download</a>
+        </nav>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+</header>
+
+<section class="page-header">
+    <div class="glow glow--teal"></div>
+    <div class="container">
+        <span class="eyebrow" style="color:var(--yellow);position:relative;z-index:2">Legal</span>
+        <h1>Privacy Policy</h1>
+        <p>The short version: your captures stay on your device.</p>
+        <div class="rule"></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container--narrow">
+
+        <div class="callout reveal">
+            <h2>At a glance</h2>
+            <ul>
+                <li>Capture and overlay compositing happen entirely on your device</li>
+                <li>No account, no sign-in, no advertising or analytics SDKs</li>
+                <li>Photos, videos and scans are never uploaded to our servers</li>
+                <li>Optional iCloud Drive sync stays inside your own Apple account</li>
+                <li>Map tiles and weather come from platform services, described below</li>
+            </ul>
         </div>
-    </header>
 
-    <!-- Page Header -->
-    <section class="page-header">
-        <div class="page-header__grid"></div>
-        <span class="corner corner--tl"></span>
-        <span class="corner corner--tr"></span>
-        <span class="corner corner--bl"></span>
-        <span class="corner corner--br"></span>
-        <div class="page-header__inner">
-            <span class="mono-label">Privacy</span>
-            <h1>Privacy Policy</h1>
-            <p>Last updated June 18, 2026</p>
+        <div class="prose-card reveal">
+            <p class="policy-meta">Last updated: 27 July 2026</p>
+
+            <h2>Introduction</h2>
+            <p>SiteStamp GPS Camera ("the App") is designed with privacy as a core principle. This policy explains what data the App accesses, how it is used, and where it is stored.</p>
+
+            <h3>Data the App accesses</h3>
+            <ul>
+                <li><strong>Camera</strong> — to capture photos, videos, 3D scans and panoramas.</li>
+                <li><strong>Location</strong> — to obtain GPS coordinates, altitude, accuracy and reverse-geocoded addresses for overlay compositing.</li>
+                <li><strong>Photo library</strong> — to save captures and to let you pick a custom logo image. Requested only when first needed.</li>
+                <li><strong>Microphone</strong> — only if you enable audio recording for video. Requested at the moment you turn it on.</li>
+                <li><strong>Motion &amp; barometer</strong> — only if you enable the pressure overlay field.</li>
+            </ul>
+            <p>All of this is processed locally on your device to build the composited capture.</p>
+
+            <h3>What the App does not collect</h3>
+            <ul>
+                <li>Personal information such as name, email or phone number</li>
+                <li>Usage analytics or telemetry</li>
+                <li>Advertising identifiers or device fingerprints</li>
+                <li>Your photos, videos or scans — none are sent to our servers</li>
+            </ul>
+
+            <h3>Where your captures are stored</h3>
+            <p>Captures and albums are stored locally on your device. On Android, captures are also written to the device's <strong>DCIM/VerifEye</strong> folder using the system media store. On Apple platforms you may optionally enable <strong>iCloud Drive sync</strong>, which stores your library in your own private iCloud container so it survives reinstalls and syncs across your devices. That data is governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. Sync is off by default, and we have no access to it.</p>
+
+            <h3>Platform and third-party services</h3>
+            <ul>
+                <li><strong>Maps</strong> — map thumbnails and offline tiles are generated using the platform mapping framework (Apple MapKit on iOS and iPadOS; Google Maps on Android). Tile requests are handled by those providers under their own privacy policies.</li>
+                <li><strong>Weather</strong> — if you enable the weather overlay field, conditions are fetched from Apple Weather (WeatherKit) for your current coordinates. On Android this request is relayed through our proxy, which forwards the coordinates and returns the conditions; requests are validated with app attestation and are not used to build a profile.</li>
+                <li><strong>Purchases</strong> — subscriptions are processed by the App Store or Google Play. We never see your payment details.</li>
+            </ul>
+            <p>The App does not use advertising networks, analytics SDKs or social-media trackers.</p>
+
+            <h3>Sharing</h3>
+            <p>The App does not share your data with third parties. When you share a capture or an exported GPS track, you are doing so through the operating system's own share sheet — the App does not transmit anything on your behalf.</p>
+
+            <h3>Integrations with other apps</h3>
+            <p>The App can hand a capture back to another app you launched it from, when you explicitly start that flow from the other app. Only the capture and its associated location fields are passed, and only for that request.</p>
+
+            <h3>Children's privacy</h3>
+            <p>The App does not knowingly collect personal information from children under 13. No account is required and no personal data is collected from any user.</p>
+
+            <h3>Your choices</h3>
+            <p>Every permission can be reviewed or revoked at any time in Settings → Permissions inside the App, or in your device's system settings. Turning off iCloud Drive sync stops any further sync; deleting the App removes locally stored album data.</p>
+
+            <h3>Changes to this policy</h3>
+            <p>If this policy changes we will revise the "Last updated" date above. Please review it periodically.</p>
+
+            <h3>Contact</h3>
+            <p>Questions about this policy? Email <a href="mailto:support@wartle.app">support@wartle.app</a>.</p>
         </div>
-    </section>
 
-    <!-- Content -->
-    <section class="section page-body">
-        <div class="container--narrow">
+    </div>
+</section>
 
-            <!-- Summary -->
-            <div class="privacy-summary fade-in">
-                <span class="mono-label">At a glance</span>
-                <ul>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Capture and overlay compositing happen entirely on your device</li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>No account or sign-in required</li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>No third-party tracking, analytics, or advertising SDKs</li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Cloud sync is optional, iOS-only, and uses your own private iCloud — never our servers</li>
-                    <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>VerifEye runs no servers that receive your photos, videos, or scans</li>
-                </ul>
-            </div>
-
-            <!-- Policy -->
-            <div class="content-card fade-in">
-
-                <div class="policy-section">
-                    <h2><span class="sct">01</span> Introduction</h2>
-                    <p>VerifEye ("the App") is designed with your privacy as a core principle. This policy explains what data the App accesses, how it is used, and how it is stored. The short version: everything is processed on your device, and the only data that ever leaves it does so through services you choose to enable — optional iCloud sync (iPhone and iPad only), or the map and weather lookups that build the overlay.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">02</span> Data We Access</h2>
-                    <p>To function, VerifEye requests access to:</p>
-                    <ul>
-                        <li><strong>Camera</strong> — to capture photos, videos, and 3D scans.</li>
-                        <li><strong>Microphone</strong> — to record audio when you capture video.</li>
-                        <li><strong>Location</strong> — to obtain GPS coordinates, altitude, and reverse-geocoded addresses for overlay compositing and video track logging.</li>
-                        <li><strong>Photo Library</strong> — to save geotagged captures and to let you select a custom logo image.</li>
-                        <li><strong>Barometer &amp; motion sensors</strong> — to read barometric pressure for the overlay and to drive the gyro-based 360°/3D viewers.</li>
-                    </ul>
-                    <p>This data is processed on your device. It is not sent to any VerifEye server — the only exceptions are the optional third-party lookups described below (maps and weather) and, on iPhone and iPad, your own private iCloud if you turn on sync.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">03</span> Data We Do NOT Collect</h2>
-                    <p>VerifEye does not collect, store, or transmit:</p>
-                    <ul>
-                        <li>Personal information (name, email, phone number)</li>
-                        <li>Usage analytics or telemetry</li>
-                        <li>Advertising identifiers</li>
-                        <li>Device fingerprints</li>
-                        <li>Your photos, videos, or scans to any VerifEye-operated server</li>
-                    </ul>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">04</span> How Your Data Is Stored</h2>
-                    <p>Photos, videos, scans, and albums you create within VerifEye are stored locally on your device. If you delete the App, locally stored data is removed.</p>
-                    <p>On iPhone and iPad, cloud sync is an optional feature that is off by default. When you enable it, your library is synced through your own private iCloud Drive (your personal Apple account) so it can be restored after a reinstall. VerifEye operates no servers of its own and never receives a copy of your captures — the data stays between your device and your Apple iCloud account, governed by Apple's privacy terms. The Android version does not include cloud sync; its data stays on the device.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">05</span> Third-Party Services</h2>
-                    <p>To build the overlay, VerifEye relies on a few platform and mapping services. Only coordinates and standard request data are sent — never your photos, videos, scans, or identity:</p>
-                    <ul>
-                        <li><strong>Apple MapKit</strong> — generates live map thumbnails and reverse-geocoded addresses, subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</li>
-                        <li><strong>Apple WeatherKit</strong> — provides the optional weather field in the overlay on all platforms (on Android via the WeatherKit REST API), subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</li>
-                        <li><strong>Google Maps Static API</strong> — used when you pre-download offline map tiles (and for live maps on Android); the area's coordinates are sent to Google to fetch tiles, subject to <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>.</li>
-                        <li><strong>App Store / Google Play billing</strong> — handles in-app purchases and subscriptions; VerifEye never sees your payment details.</li>
-                    </ul>
-                    <p>VerifEye does not embed any third-party analytics, advertising, or tracking SDKs.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">06</span> Data Sharing</h2>
-                    <p>VerifEye does not share your captures with third parties. When you use the share function, you are sharing the composited photo, video, or scan through your device's built-in share sheet — the App itself does not transmit that data anywhere.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">07</span> Children's Privacy</h2>
-                    <p>VerifEye does not knowingly collect any personal information from children under the age of 13. The App does not require an account, and no personal data is collected from any user.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">08</span> Changes to This Policy</h2>
-                    <p>If we update this privacy policy, we will revise the "Last updated" date at the top of this page. We encourage you to review this policy periodically.</p>
-                </div>
-
-                <div class="policy-section">
-                    <h2><span class="sct">09</span> Contact Us</h2>
-                    <p>If you have any questions about this privacy policy, please contact us at <a href="mailto:support@wartle.app">support@wartle.app</a>.</p>
-                </div>
-
-            </div>
-
+<footer class="footer">
+    <div class="footer__inner">
+        <p>&copy; 2026 Walter S. All rights reserved.</p>
+        <div class="footer__links">
+            <a href="support.html">Support</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy Policy</a>
         </div>
-    </section>
+    </div>
+</footer>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="footer__inner">
-            <div>
-                <div class="footer__coords"><span class="rec-dot"></span> 10.3186°N · 123.9057°E · VERIFEYE</div>
-                <p class="footer__copy">&copy; 2026 Walter S. All rights reserved.</p>
-            </div>
-            <div class="footer__links">
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="privacy.html">Privacy Policy</a>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/main.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
