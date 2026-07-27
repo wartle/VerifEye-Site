@@ -589,9 +589,10 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 .plan .btn { width: 100%; justify-content: center; }
 .plan--free .btn { border-color: var(--line-light); }
 
-/* --- testimonials (placeholders) ---------------------------------------- */
+/* --- reviews ------------------------------------------------------------- */
 
 .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.quotes--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .quote {
     border: 1px dashed rgba(255, 197, 49, .55);
     border-radius: var(--r-md);
@@ -600,6 +601,7 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 }
 .quote__mark { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--yellow); text-transform: uppercase; }
 .quote p { margin: 16px 0 20px; font-size: 16.5px; color: var(--on-navy); }
+.quote__stars { color: var(--yellow); font-size: 18px; letter-spacing: .12em; line-height: 1; margin-bottom: 12px; }
 .quote__who { font-family: var(--mono); font-size: 12px; color: var(--on-navy-dim); letter-spacing: .06em; }
 
 /* --- FAQ ----------------------------------------------------------------- */
