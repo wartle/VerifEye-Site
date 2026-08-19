@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-motion-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SiteStamp GPS Camera — Site-ready documentation, every capture verified</title>
-<meta name="description" content="SiteStamp GPS Camera burns GPS coordinates, a map thumbnail, address, altitude and timestamp onto your photos and videos — plus 3D scans and 360° panoramas. All on-device.">
-<meta property="og:title" content="SiteStamp GPS Camera">
-<meta property="og:description" content="GPS, address, time and a map — burned onto every photo and video. On-device, no account.">
+<title>Site Stamp GPS Geotag Camera — Site-ready documentation, every capture verified</title>
+<meta name="description" content="Site Stamp GPS Geotag Camera burns GPS coordinates, a map thumbnail, address, altitude and timestamp onto your photos and videos — plus 3D scans, 360° panoramas and PDF site reports. All on-device.">
+<meta property="og:title" content="Site Stamp GPS Geotag Camera">
+<meta property="og:description" content="GPS, address, time and a map — burned onto every photo and video, then out as a site report. On-device, no account.">
 <meta property="og:image" content="images/og-feature.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0E2032">
@@ -15,30 +15,52 @@
 <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preload" as="image" href="images/app/camera.webp" type="image/webp" fetchpriority="high">
+<script>
+/* Set before paint so the CSS motion layer never flashes the wrong state. */
+document.documentElement.classList.remove('no-motion-js');
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-motion');
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Site Stamp GPS Geotag Camera",
+  "operatingSystem": "iOS, iPadOS, Android",
+  "applicationCategory": "PhotographyApplication",
+  "description": "GPS coordinates, map thumbnail, address, altitude and timestamp burned onto every photo and video, plus 3D scans, 360 panoramas and PDF site reports. Processed on-device.",
+  "url": "https://verifeye.wartle.app/",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 </head>
 <body>
 
 <header class="header">
     <div class="header__inner">
-        <a href="index.html" class="brand" aria-label="SiteStamp GPS Camera — home">
-            <img src="images/icons/appicon.png" alt="" width="36" height="36">
+        <a href="index.html" class="brand" aria-label="Site Stamp GPS Geotag Camera — home">
+            <picture><source srcset="images/icons/appicon-144.webp" type="image/webp"><img src="images/icons/appicon-144.png" alt="" width="36" height="36"></picture>
             <span class="brand__text">
-                <span class="brand__name">SiteStamp</span>
-                <span class="brand__sub">GPS Camera</span>
+                <span class="brand__name">Site Stamp</span>
+                <span class="brand__sub">GPS Geotag Camera</span>
             </span>
         </a>
-        <nav class="nav">
+        <nav class="nav" id="site-nav">
             <a href="#features">Features</a>
             <a href="#modules">Modules</a>
+            <a href="#report">Report</a>
             <a href="#showcase">Screenshots</a>
             <a href="#pricing">Pricing</a>
             <a href="support.html">Support</a>
             <a href="#download" class="nav__cta">Download</a>
         </nav>
-        <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     </div>
+    <div class="progress" data-progress role="presentation"></div>
 </header>
 
 <!-- Hero -->
@@ -72,7 +94,7 @@
             <div class="chip chip--verified"><i></i>VERIFIED</div>
             <div class="hero__phone phone">
                 <div class="phone__screen">
-                    <img src="images/app/camera.png" alt="SiteStamp live viewfinder with real-time GPS coordinates, address and map thumbnail" width="620" height="1348" decoding="async">
+                    <picture><source srcset="images/app/camera.webp" type="image/webp"><img src="images/app/camera.png" alt="Site Stamp live viewfinder with real-time GPS coordinates, address and map thumbnail" width="620" height="1348" decoding="async" fetchpriority="high"></picture>
                 </div>
             </div>
         </div>
@@ -143,6 +165,17 @@
                 <h3>Privacy first</h3>
                 <p>Capture and compositing happen on-device. No accounts, no third-party tracking — and optional sync stays inside your own iCloud, never our servers.</p>
             </div>
+            <div class="card card--wide reveal">
+                <div>
+                    <span class="card__num">10</span>
+                    <h3>PDF site reports</h3>
+                    <p>Select a job's captures and export them as one paginated PDF — site map, capture index and every stamp preserved. A4 or US Letter, one to four captures per page.</p>
+                    <a class="card__pill" href="#report">See it work</a>
+                </div>
+                <div class="report-glyph" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -173,7 +206,7 @@
             <div class="module__media">
                 <div class="phone">
                     <div class="phone__screen">
-                        <img src="images/app/night.png" alt="Video mode viewfinder with the live location overlay" width="620" height="1348" loading="lazy" decoding="async">
+                        <picture><source srcset="images/app/night.webp" type="image/webp"><img src="images/app/night.png" alt="Video mode viewfinder with the live location overlay" width="620" height="1348" loading="lazy" decoding="async"></picture>
                     </div>
                 </div>
             </div>
@@ -194,7 +227,7 @@
             <div class="module__media">
                 <div class="phone">
                     <div class="phone__screen">
-                        <img src="images/app/scan.png" alt="3D object scan viewer" width="620" height="1348" loading="lazy" decoding="async">
+                        <picture><source srcset="images/app/scan.webp" type="image/webp"><img src="images/app/scan.png" alt="3D object scan viewer" width="620" height="1348" loading="lazy" decoding="async"></picture>
                     </div>
                 </div>
             </div>
@@ -215,8 +248,86 @@
             <div class="module__media">
                 <div class="phone">
                     <div class="phone__screen">
-                        <img src="images/app/gallery.png" alt="Unified gallery filtered to 3D scans" width="620" height="1348" loading="lazy" decoding="async">
+                        <picture><source srcset="images/app/gallery.webp" type="image/webp"><img src="images/app/gallery.png" alt="Unified gallery filtered to 3D scans" width="620" height="1348" loading="lazy" decoding="async"></picture>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Report — the deliverable. Video section. -->
+<section class="section on-dark section--deep grid-bg" id="report">
+    <div class="glow glow--yellow" style="width:820px;height:820px;right:-320px;top:-300px"></div>
+    <div class="container">
+        <div class="report">
+            <div class="report__media reveal">
+                <div class="vplayer" data-vplayer>
+                    <div class="vplayer__frame">
+                        <video
+                            data-vvideo
+                            playsinline muted loop preload="none"
+                            width="720" height="1560"
+                            poster="videos/sitestamp-preview-poster.jpg"
+                            aria-describedby="report-steps">
+                            <source src="videos/sitestamp-preview.webm" type="video/webm">
+                            <source src="videos/sitestamp-preview.mp4" type="video/mp4">
+                            <p>Your browser cannot play this video. The walkthrough it shows is written out in the steps beside it.</p>
+                        </video>
+                        <button class="vplayer__big" data-vbig type="button" aria-label="Play the Site Stamp walkthrough">
+                            <span aria-hidden="true">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="vplayer__bar">
+                        <button class="vbtn" data-vtoggle type="button" aria-label="Play walkthrough">
+                            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+                        </button>
+                        <div class="vplayer__track" role="presentation"><i data-vprogress></i></div>
+                        <span class="vplayer__time" data-vtime aria-hidden="true">0:23</span>
+                        <button class="vbtn" data-vmute type="button" aria-label="Unmute walkthrough">
+                            <svg class="i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7zM19 21.3l1.4-1.4L4.1 3.6 2.7 5l4 4H4v6h4l5 5v-6.6l3.3 3.3A6.9 6.9 0 0 1 14 17v2a9 9 0 0 0 4.7-1.9l.3.3z"/></svg>
+                            <svg class="i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 5V4L8 9H4zm12.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7zM14 3.2v2a7 7 0 0 1 0 13.6v2a9 9 0 0 0 0-17.6z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report__copy reveal">
+                <span class="eyebrow">The deliverable</span>
+                <h2>A day on site, out as one report</h2>
+                <p>Captures are only half the job. Select the photos, videos and scans from a job and Site Stamp lays them out as a paginated PDF — site map, capture index and every stamp intact.</p>
+                <ol class="steps" id="report-steps">
+                    <li data-step="0">
+                        <b>01</b>
+                        <div>
+                            <h3>Stamp every capture</h3>
+                            <p>Photo, video or scan — each one carries GPS, address, altitude, accuracy, weather and a live map thumbnail, composited at the moment of capture.</p>
+                        </div>
+                    </li>
+                    <li data-step="8">
+                        <b>02</b>
+                        <div>
+                            <h3>Select the job</h3>
+                            <p>Open the gallery, multi-select the captures that belong to a job across photos, videos and scans, then tap Report.</p>
+                        </div>
+                    </li>
+                    <li data-step="13">
+                        <b>03</b>
+                        <div>
+                            <h3>Share the PDF</h3>
+                            <p>Site Stamp builds a paginated document with a site map, a capture index and every stamp preserved. Share it or save it straight from the sheet.</p>
+                        </div>
+                    </li>
+                </ol>
+                <div class="report__specs">
+                    <span>A4 &amp; US Letter</span>
+                    <span>1–4 captures / page</span>
+                    <span>Site map</span>
+                    <span>Capture index</span>
                 </div>
             </div>
         </div>
@@ -232,13 +343,24 @@
             <p>Every shot carries its own evidence — map, coordinates, address and time, composited on-device.</p>
         </div>
     </div>
-    <div class="showcase__rail reveal">
-        <figure><img src="images/store/01.png" alt="SiteStamp GPS Camera" width="600" height="1300" loading="lazy" decoding="async"><figcaption>01 · SiteStamp</figcaption></figure>
-        <figure><img src="images/store/02.png" alt="Live viewfinder with real-time GPS" width="600" height="1300" loading="lazy" decoding="async"><figcaption>02 · Live viewfinder</figcaption></figure>
-        <figure><img src="images/store/06.png" alt="Multi-lens camera control" width="600" height="1300" loading="lazy" decoding="async"><figcaption>03 · Camera control</figcaption></figure>
-        <figure><img src="images/store/03.png" alt="Photo detail with map, coordinates and address" width="600" height="1300" loading="lazy" decoding="async"><figcaption>04 · Photo detail</figcaption></figure>
-        <figure><img src="images/store/05.png" alt="Capture location opened in Maps" width="600" height="1300" loading="lazy" decoding="async"><figcaption>05 · Maps handoff</figcaption></figure>
-        <figure><img src="images/store/04.png" alt="3D and LiDAR scanning" width="600" height="1300" loading="lazy" decoding="async"><figcaption>06 · 3D &amp; LiDAR</figcaption></figure>
+    <div class="showcase__wrap reveal">
+    <div class="showcase__rail" data-rail tabindex="0" role="region" aria-label="App screenshots, scrollable">
+        <figure><picture><source srcset="images/store/01.webp" type="image/webp"><img src="images/store/01.png" alt="Site Stamp GPS Geotag Camera" width="600" height="1300" loading="lazy" decoding="async"></picture><figcaption>01 · Site Stamp</figcaption></figure>
+        <figure><picture><source srcset="images/store/02.webp" type="image/webp"><img src="images/store/02.png" alt="Live viewfinder with real-time GPS" width="600" height="1300" loading="lazy" decoding="async"></picture><figcaption>02 · Live viewfinder</figcaption></figure>
+        <figure><picture><source srcset="images/store/06.webp" type="image/webp"><img src="images/store/06.png" alt="Multi-lens camera control" width="600" height="1300" loading="lazy" decoding="async"></picture><figcaption>03 · Camera control</figcaption></figure>
+        <figure><picture><source srcset="images/store/03.webp" type="image/webp"><img src="images/store/03.png" alt="Photo detail with map, coordinates and address" width="600" height="1300" loading="lazy" decoding="async"></picture><figcaption>04 · Photo detail</figcaption></figure>
+        <figure><picture><source srcset="images/store/05.webp" type="image/webp"><img src="images/store/05.png" alt="Capture location opened in Maps" width="600" height="1300" loading="lazy" decoding="async"></picture><figcaption>05 · Maps handoff</figcaption></figure>
+        <figure><picture><source srcset="images/store/04.webp" type="image/webp"><img src="images/store/04.png" alt="3D and LiDAR scanning" width="600" height="1300" loading="lazy" decoding="async"></picture><figcaption>06 · 3D &amp; LiDAR</figcaption></figure>
+    </div>
+    <div class="rail-ui">
+        <button class="rail-btn" data-rail-prev type="button" aria-label="Previous screenshots">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 4.6 7 13l8.4 8.4 1.4-1.4L9.8 13l7-7z"/></svg>
+        </button>
+        <button class="rail-btn" data-rail-next type="button" aria-label="Next screenshots">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 4.6 7.2 6l7 7-7 7 1.4 1.4L17 13z"/></svg>
+        </button>
+        <div class="rail-track" role="presentation"><i data-rail-progress></i></div>
+    </div>
     </div>
 </section>
 
@@ -251,15 +373,49 @@
             <h2 style="color:#fff">Built for professionals</h2>
             <p>Photos that speak for themselves — no one can question where or when the shot was taken.</p>
         </div>
-        <div class="tags reveal">
-            <span class="tag">Construction &amp; job sites</span>
-            <span class="tag">Property surveying</span>
-            <span class="tag">Insurance documentation</span>
-            <span class="tag">Field reporting</span>
-            <span class="tag">Delivery verification</span>
-            <span class="tag">Environmental monitoring</span>
-            <span class="tag">Real estate &amp; listings</span>
-            <span class="tag">Inspections &amp; audits</span>
+        <div class="marquee reveal">
+                <div class="marquee__row">
+                    <span class="tag">Construction &amp; job sites</span>
+                    <span class="tag">Property surveying</span>
+                    <span class="tag">Insurance documentation</span>
+                    <span class="tag">Field reporting</span>
+                    <span class="tag">Delivery verification</span>
+                    <span class="tag">Environmental monitoring</span>
+                    <span class="tag">Real estate &amp; listings</span>
+                    <span class="tag">Inspections &amp; audits</span>
+                </div>
+                <div class="marquee__row" aria-hidden="true">
+                    <span class="tag">Construction &amp; job sites</span>
+                    <span class="tag">Property surveying</span>
+                    <span class="tag">Insurance documentation</span>
+                    <span class="tag">Field reporting</span>
+                    <span class="tag">Delivery verification</span>
+                    <span class="tag">Environmental monitoring</span>
+                    <span class="tag">Real estate &amp; listings</span>
+                    <span class="tag">Inspections &amp; audits</span>
+                </div>
+        </div>
+        <div class="marquee marquee--reverse reveal" aria-hidden="true">
+                <div class="marquee__row">
+                    <span class="tag">Field reporting</span>
+                    <span class="tag">Insurance documentation</span>
+                    <span class="tag">Property surveying</span>
+                    <span class="tag">Construction &amp; job sites</span>
+                    <span class="tag">Inspections &amp; audits</span>
+                    <span class="tag">Real estate &amp; listings</span>
+                    <span class="tag">Environmental monitoring</span>
+                    <span class="tag">Delivery verification</span>
+                </div>
+                <div class="marquee__row" aria-hidden="true">
+                    <span class="tag">Field reporting</span>
+                    <span class="tag">Insurance documentation</span>
+                    <span class="tag">Property surveying</span>
+                    <span class="tag">Construction &amp; job sites</span>
+                    <span class="tag">Inspections &amp; audits</span>
+                    <span class="tag">Real estate &amp; listings</span>
+                    <span class="tag">Environmental monitoring</span>
+                    <span class="tag">Delivery verification</span>
+                </div>
         </div>
     </div>
 </section>
@@ -311,7 +467,7 @@
         <div class="section-head reveal">
             <span class="eyebrow">From the field</span>
             <h2 style="color:#fff">What users say</h2>
-            <p>Feedback from SiteStamp users in the field.</p>
+            <p>Feedback from Site Stamp users in the field.</p>
         </div>
         <div class="quotes quotes--two stagger">
             <div class="quote reveal">
@@ -340,35 +496,35 @@
         <div class="faq reveal">
             <details>
                 <summary>What gets stamped onto a capture?</summary>
-                <p>GPS coordinates, a reverse-geocoded address, a map thumbnail, date and time, altitude, GPS accuracy, barometric pressure, weather, timezone and a custom note. You choose exactly which fields appear, and whether they sit in a strip or a floating panel.</p>
+                <div class="faq__body"><p>GPS coordinates, a reverse-geocoded address, a map thumbnail, date and time, altitude, GPS accuracy, barometric pressure, weather, timezone and a custom note. You choose exactly which fields appear, and whether they sit in a strip or a floating panel.</p></div>
             </details>
             <details>
                 <summary>Are my photos uploaded anywhere?</summary>
-                <p>No. Capture and compositing happen entirely on your device, with no account and no third-party tracking. iCloud Drive sync is optional and, when enabled, stays inside your own iCloud — never our servers.</p>
+                <div class="faq__body"><p>No. Capture and compositing happen entirely on your device, with no account and no third-party tracking. iCloud Drive sync is optional and, when enabled, stays inside your own iCloud — never our servers.</p></div>
             </details>
             <details>
                 <summary>Which coordinate formats are supported?</summary>
-                <p>Four: decimal degrees, degrees and decimal minutes, full DMS notation, and Plus Codes for universal location sharing.</p>
+                <div class="faq__body"><p>Four: decimal degrees, degrees and decimal minutes, full DMS notation, and Plus Codes for universal location sharing.</p></div>
             </details>
             <details>
                 <summary>Does it work without a signal?</summary>
-                <p>Yes. GPS itself needs no data connection, and you can pre-download map tiles so the geotag minimap keeps rendering offline. Addresses are geocoded when a connection returns, and can be edited afterwards.</p>
+                <div class="faq__body"><p>Yes. GPS itself needs no data connection, and you can pre-download map tiles so the geotag minimap keeps rendering offline. Addresses are geocoded when a connection returns, and can be edited afterwards.</p></div>
             </details>
             <details>
                 <summary>Can I export the GPS track from a video?</summary>
-                <p>Yes. Videos save a GPS track alongside the clip, exportable as GPX, CSV or KML. The sampling interval is configurable from every second up to every ten seconds.</p>
+                <div class="faq__body"><p>Yes. Videos save a GPS track alongside the clip, exportable as GPX, CSV or KML. The sampling interval is configurable from every second up to every ten seconds.</p></div>
             </details>
             <details>
                 <summary>What do I need for 3D scanning?</summary>
-                <p>Room scanning uses LiDAR, so it needs a LiDAR-equipped device. Object scanning uses photogrammetry and works more widely. Both export USDZ or PLY and report area and volume metrics.</p>
+                <div class="faq__body"><p>Room scanning uses LiDAR, so it needs a LiDAR-equipped device. Object scanning uses photogrammetry and works more widely. Both export USDZ or PLY and report area and volume metrics.</p></div>
             </details>
             <details>
                 <summary>Can I add my company logo?</summary>
-                <p>Yes, with Pro. Upload a logo in overlay settings and place it in any corner, alongside an optional app-name badge and custom note.</p>
+                <div class="faq__body"><p>Yes, with Pro. Upload a logo in overlay settings and place it in any corner, alongside an optional app-name badge and custom note.</p></div>
             </details>
             <details>
                 <summary>Which platforms are supported?</summary>
-                <p>iPhone, iPad and Android. iCloud Drive sync is an Apple-platform feature; Android captures save into DCIM/VerifEye on the device.</p>
+                <div class="faq__body"><p>iPhone, iPad and Android. iCloud Drive sync is an Apple-platform feature; Android captures save into DCIM/VerifEye on the device.</p></div>
             </details>
         </div>
     </div>
@@ -391,7 +547,7 @@
                     <img src="images/GetItOnGooglePlay_Badge_Web_color_English.svg" alt="Get it on Google Play" height="52">
                 </a>
             </div>
-            <p class="cta__coords">10.3186°N · 123.9057°E · SITESTAMP</p>
+            <p class="cta__coords">10.3186°N · 123.9057°E · SITE STAMP</p>
         </div>
     </div>
 </section>
@@ -407,6 +563,7 @@
     </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/vendor/motion.min.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

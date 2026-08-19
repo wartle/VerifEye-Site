@@ -1,40 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-motion-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — SiteStamp GPS Camera</title>
-<meta name="description" content="SiteStamp GPS Camera privacy policy. Capture and compositing happen on-device; optional sync stays inside your own iCloud.">
+<title>Privacy Policy — Site Stamp GPS Geotag Camera</title>
+<meta name="description" content="Site Stamp GPS Geotag Camera privacy policy. Capture and compositing happen on-device; optional sync stays inside your own iCloud.">
 <meta name="theme-color" content="#0E2032">
 <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="images/icons/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="images/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<script>
+document.documentElement.classList.remove('no-motion-js');
+if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('js-motion');
+}
+</script>
 </head>
 <body>
 
 <header class="header">
     <div class="header__inner">
-        <a href="index.html" class="brand" aria-label="SiteStamp GPS Camera — home">
-            <img src="images/icons/appicon.png" alt="" width="36" height="36">
+        <a href="index.html" class="brand" aria-label="Site Stamp GPS Geotag Camera — home">
+            <picture><source srcset="images/icons/appicon-144.webp" type="image/webp"><img src="images/icons/appicon-144.png" alt="" width="36" height="36"></picture>
             <span class="brand__text">
-                <span class="brand__name">SiteStamp</span>
-                <span class="brand__sub">GPS Camera</span>
+                <span class="brand__name">Site Stamp</span>
+                <span class="brand__sub">GPS Geotag Camera</span>
             </span>
         </a>
-        <nav class="nav">
+        <nav class="nav" id="site-nav">
             <a href="index.html#features">Features</a>
             <a href="index.html#modules">Modules</a>
+            <a href="index.html#report">Report</a>
             <a href="index.html#showcase">Screenshots</a>
             <a href="index.html#pricing">Pricing</a>
             <a href="support.html">Support</a>
             <a href="index.html#download" class="nav__cta">Download</a>
         </nav>
-        <button class="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
     </div>
+    <div class="progress" data-progress role="presentation"></div>
 </header>
 
 <section class="page-header">
@@ -65,7 +73,7 @@
             <p class="policy-meta">Last updated: 27 July 2026</p>
 
             <h2>Introduction</h2>
-            <p>SiteStamp GPS Camera ("the App") is designed with privacy as a core principle. This policy explains what data the App accesses, how it is used, and where it is stored.</p>
+            <p>Site Stamp GPS Geotag Camera ("the App") is designed with privacy as a core principle. This policy explains what data the App accesses, how it is used, and where it is stored.</p>
 
             <h3>Data the App accesses</h3>
             <ul>
@@ -129,6 +137,7 @@
     </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/vendor/motion.min.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

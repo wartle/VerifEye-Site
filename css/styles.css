@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SiteStamp GPS Camera — site styles
+   Site Stamp GPS Geotag Camera — site styles
    Plain CSS, no build step. Palette: navy / paper / yellow, teal secondary.
    ========================================================================== */
 
@@ -11,10 +11,11 @@
     --paper-2: #E9E5DC;
     --ink: #0E2032;
     --muted: #5B584F;
-    --muted-2: #8A8578;
+    --muted-2: #6E6A5C;        /* 4.71:1 on paper — AA for the 11-12px mono labels */
     --yellow: #FFC531;
     --yellow-ink: #8A6200;
-    --teal: #1FB6A6;
+    --teal: #1FB6A6;           /* on dark only */
+    --teal-ink: #0C766B;       /* 5.5:1 on white — the on-light teal */
     --on-navy: #C9D4DE;
     --on-navy-dim: #8FA3B4;
     --line-dark: rgba(255, 255, 255, 0.12);
@@ -26,10 +27,19 @@
     --r-md: 16px;
     --r-lg: 26px;
 
-    --font: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --font: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
     --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    /* motion tokens — one scale, used by CSS and by Motion in js/main.js */
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* expo-out: entrances */
+    --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-1: .18s;   /* state flips: colour, opacity */
+    --dur-2: .3s;    /* hover lifts, small moves */
+    --dur-3: .5s;    /* panels, reveals */
+    --dur-4: .8s;    /* hero-scale entrances */
+
+    --header-h: 68px;
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,6 +57,9 @@ body {
 }
 
 img { max-width: 100%; height: auto; display: block; }
+/* <picture> wraps the art-directed images; keep it out of the layout so the
+   existing figure/phone-frame rules still see the <img> as a direct child. */
+picture { display: contents; }
 
 a { color: var(--ink); text-decoration: none; transition: color .25s var(--ease); }
 a:hover { color: var(--yellow-ink); }
@@ -58,23 +71,23 @@ a:hover { color: var(--yellow-ink); }
 /* --- type ---------------------------------------------------------------- */
 
 h1 {
-    font-size: clamp(42px, 6.4vw, 88px);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 0.98;
+    font-size: clamp(43px, 6.6vw, 92px);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 0.96;
     text-wrap: balance;
 }
 
 h2 {
-    font-size: clamp(30px, 3.9vw, 52px);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.06;
+    font-size: clamp(31px, 4vw, 54px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.04;
     text-wrap: balance;
 }
 
-h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
-h4 { font-size: 17px; font-weight: 700; letter-spacing: -0.005em; }
+h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
+h4 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 
 .lede {
@@ -201,15 +214,20 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 .brand:hover { color: #fff; }
 .brand img { width: 36px; height: 36px; border-radius: 9px; flex: none; }
 .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
-.brand__name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+.brand__name { font-size: 19px; font-weight: 700; letter-spacing: -0.025em; color: #fff; }
 .brand__sub {
     font-family: var(--mono);
-    font-size: 9.5px;
+    font-size: 9px;
     font-weight: 500;
-    letter-spacing: 0.24em;
+    letter-spacing: 0.17em;
     text-transform: uppercase;
     color: var(--yellow);
     margin-top: 3px;
+    white-space: nowrap;
+}
+@media (max-width: 420px) {
+    .brand__sub { font-size: 8px; letter-spacing: 0.12em; }
+    .brand__name { font-size: 17px; }
 }
 
 .nav { display: flex; align-items: center; gap: 30px; }
@@ -361,9 +379,10 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
     backdrop-filter: blur(10px);
     white-space: nowrap;
     z-index: 3;
-    opacity: calc(var(--p) * 2.4);
     will-change: transform, opacity;
 }
+/* Hidden only when Motion is present to animate them back in. */
+.js-motion .hero__stage .chip { opacity: 0; }
 .chip i {
     width: 8px; height: 8px;
     border-radius: 50%;
@@ -418,8 +437,8 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 .stat:first-child { border-left: 0; }
 .stat__num {
     font-size: clamp(30px, 3.4vw, 44px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     color: #fff;
     line-height: 1;
 }
@@ -574,8 +593,8 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 .plan--pro .plan__tier { color: var(--yellow); }
 .plan__price {
     font-size: 40px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-weight: 700;
+    letter-spacing: -0.035em;
     margin: 14px 0 4px;
     position: relative;
 }
@@ -583,7 +602,7 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 .plan--pro .plan__note { color: var(--on-navy-dim); }
 .plan ul { list-style: none; margin: 26px 0 30px; display: grid; gap: 11px; }
 .plan li { display: flex; gap: 11px; font-size: 15.5px; align-items: baseline; }
-.plan li::before { content: '✓'; color: var(--teal); font-weight: 700; flex: none; }
+.plan li::before { content: '✓'; color: var(--teal-ink); font-weight: 700; flex: none; }
 .plan--pro li { color: var(--on-navy); }
 .plan--pro li::before { color: var(--yellow); }
 .plan .btn { width: 100%; justify-content: center; }
@@ -734,6 +753,388 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 .footer__links a { font-size: 14px; color: var(--on-navy); }
 .footer__links a:hover { color: var(--yellow); }
 
+
+/* ==========================================================================
+   MOTION LAYER
+   Baseline is CSS. js/main.js loads Motion (motion.dev) and upgrades the
+   choreography; `.js-motion` on <html> means "Motion is driving this".
+   Nothing here may leave content permanently invisible without JS.
+   ========================================================================== */
+
+/* --- scroll progress (header hairline) ---------------------------------- */
+
+.progress {
+    position: absolute;
+    left: 0; right: 0; bottom: -1px;
+    height: 2px;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+}
+.header.is-scrolled .progress { opacity: 1; }
+
+/* --- nav scrollspy ------------------------------------------------------- */
+
+.nav a[aria-current='true'] { color: #fff; }
+.nav a[aria-current='true']:not(.nav__cta)::after { width: 100%; }
+
+/* --- hero: live pulse on the badge dot ---------------------------------- */
+
+.hero__badge b { position: relative; padding-left: 15px; }
+.hero__badge b::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 50%;
+    width: 7px; height: 7px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: var(--yellow);
+    box-shadow: 0 0 0 0 rgba(255, 197, 49, .7);
+    animation: ping 2.4s var(--ease-inout) infinite;
+}
+@keyframes ping {
+    0%        { box-shadow: 0 0 0 0 rgba(255, 197, 49, .65); }
+    70%, 100% { box-shadow: 0 0 0 9px rgba(255, 197, 49, 0); }
+}
+
+/* headline word reveal — spans are injected by JS, so the guard is on .js-motion */
+.js-motion .hero h1 .word { display: inline-block; }
+.js-motion .hero h1 .word > span { display: inline-block; will-change: transform, opacity; }
+
+/* --- pointer spotlight on cards ----------------------------------------- */
+
+.card { position: relative; overflow: hidden; }
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%),
+                rgba(255, 197, 49, .13), transparent 68%);
+    opacity: 0;
+    transition: opacity var(--dur-2) var(--ease-out);
+    pointer-events: none;
+}
+.card:hover::before { opacity: 1; }
+.card > * { position: relative; }
+
+/* wide feature card — the report, closing the grid as a full-width band */
+.card--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    align-items: center;
+    padding: 34px 32px 36px;
+    background: var(--navy);
+    border-color: transparent;
+    color: #fff;
+}
+.card--wide h3 { color: #fff; font-size: 24px; }
+.card--wide p { color: var(--on-navy); }
+.card--wide .card__num { color: var(--yellow); }
+.card--wide::before {
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%),
+                rgba(255, 197, 49, .18), transparent 68%);
+}
+.card__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--yellow);
+    border-radius: 999px;
+    padding: 13px 20px;      /* 44px tall target */
+    margin-top: 20px;
+    transition: background var(--dur-1), transform var(--dur-2) var(--ease);
+}
+.card__pill:hover { background: #ffd35c; color: var(--navy); transform: translateY(-2px); }
+
+/* the little paginated-report glyph that sits in the wide card */
+.report-glyph { display: grid; gap: 7px; }
+.report-glyph i {
+    display: block;
+    height: 9px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .13);
+    transform-origin: 0 50%;
+}
+.report-glyph i:nth-child(1) { width: 62%; background: var(--yellow); height: 11px; }
+.report-glyph i:nth-child(2) { width: 100%; }
+.report-glyph i:nth-child(3) { width: 84%; }
+.report-glyph i:nth-child(4) { width: 92%; }
+.report-glyph i:nth-child(5) { width: 46%; background: rgba(31, 182, 166, .5); }
+
+/* ==========================================================================
+   REPORT SECTION — the video lives here
+   ========================================================================== */
+
+/* Deeper navy than the modules chapter above it, so the payoff section reads
+   as its own chapter rather than a continuation. */
+.section--deep { background: var(--navy-2); }
+.section--deep::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: var(--line-dark);
+}
+
+.report {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: clamp(36px, 5.5vw, 72px);
+    align-items: center;
+}
+
+.report__copy h2 { color: #fff; font-size: clamp(30px, 3.4vw, 46px); }
+.report__copy > p { margin-top: 18px; max-width: 46ch; }
+.report__copy .eyebrow { margin-bottom: 14px; }
+
+/* numbered walkthrough of what the video shows — also the text fallback */
+.steps { list-style: none; display: grid; gap: 2px; margin: 30px 0 0; }
+.steps li {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 18px;
+    align-items: start;
+    padding: 16px 0;
+    border-top: 1px solid var(--line-dark);
+}
+.steps li:last-child { border-bottom: 1px solid var(--line-dark); }
+.steps b {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .16em;
+    color: var(--yellow);
+    padding-top: 3px;
+}
+.steps h3 { color: #fff; font-size: 17px; margin-bottom: 4px; }
+.steps p { color: var(--on-navy); font-size: 15.5px; line-height: 1.55; }
+/* JS marks the step matching the current video timestamp */
+.steps li { transition: opacity var(--dur-2) var(--ease-out); }
+.steps.is-syncing li[data-step]:not(.is-live) { opacity: .6; }   /* 5.0:1 — stays AA while dimmed */
+.steps li.is-live b { color: #fff; }
+
+.report__specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+.report__specs span {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--on-navy-dim);
+    border: 1px solid var(--line-dark);
+    border-radius: 999px;
+    padding: 8px 14px;
+}
+
+/* ==========================================================================
+   VIDEO PLAYER
+   The clip is already brand-cut on navy, so it is masked rather than framed.
+   Muted-by-default loop, pauses off-screen, never autoplays under
+   prefers-reduced-motion. Audio exists, so a sound toggle is offered.
+   ========================================================================== */
+
+.vplayer { position: relative; width: min(330px, 100%); margin: 0 auto; }
+
+.vplayer__frame {
+    position: relative;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #0A1826;
+    border: 1px solid var(--line-dark);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .5);
+    aspect-ratio: 720 / 1560;
+}
+.vplayer__frame video {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* big play affordance over the poster */
+.vplayer__big {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    width: 100%; height: 100%;
+    border: 0;
+    background: linear-gradient(180deg, rgba(10, 24, 38, .25), rgba(10, 24, 38, .55));
+    cursor: pointer;
+    transition: opacity var(--dur-2) var(--ease-out);
+}
+.vplayer.is-playing .vplayer__big { opacity: 0; pointer-events: none; visibility: hidden; }
+.vplayer__big span {
+    display: grid;
+    place-items: center;
+    width: 78px; height: 78px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--navy);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, .38);
+    transition: transform var(--dur-2) var(--ease);
+}
+.vplayer__big:hover span { transform: scale(1.07); }
+.vplayer__big svg { margin-left: 4px; }
+
+/* control bar */
+.vplayer__bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    padding: 0 4px;
+}
+.vbtn {
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;      /* 44px touch target */
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--line-dark);
+    background: rgba(255, 255, 255, .06);
+    color: #fff;
+    cursor: pointer;
+    transition: background var(--dur-1), border-color var(--dur-1), transform var(--dur-2) var(--ease);
+}
+.vbtn:hover { background: rgba(255, 255, 255, .13); border-color: var(--yellow); }
+.vbtn:active { transform: scale(.93); }
+.vbtn svg { width: 17px; height: 17px; fill: currentColor; }
+.vbtn .i-pause, .vplayer.is-playing .vbtn .i-play { display: none; }
+.vplayer.is-playing .vbtn .i-pause { display: block; }
+.vbtn .i-on, .vplayer.is-unmuted .vbtn .i-off { display: none; }
+.vplayer.is-unmuted .vbtn .i-on { display: block; }
+
+.vplayer__track {
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    overflow: hidden;
+}
+.vplayer__track i {
+    display: block;
+    height: 100%;
+    width: 100%;
+    border-radius: inherit;
+    background: var(--yellow);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+.vplayer__time {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--on-navy-dim);
+    flex: none;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   SHOWCASE RAIL — drag, buttons, keyboard, progress
+   ========================================================================== */
+
+.showcase__wrap { position: relative; }
+.showcase__rail { cursor: grab; scrollbar-width: none; }
+.showcase__rail::-webkit-scrollbar { display: none; }
+.showcase__rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+.showcase__rail.is-dragging img { pointer-events: none; }
+.showcase__rail img { transition: transform var(--dur-3) var(--ease); }
+.showcase__rail figure:hover img { transform: translateY(-6px); }
+
+.rail-ui {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    max-width: var(--max);
+    margin: 4px auto 0;
+    padding: 0 24px;
+}
+.rail-btn {
+    display: grid;
+    place-items: center;
+    width: 44px; height: 44px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--line-light);
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color var(--dur-1), background var(--dur-1), transform var(--dur-2) var(--ease), opacity var(--dur-2);
+}
+.rail-btn:hover:not(:disabled) { border-color: var(--ink); transform: translateY(-2px); }
+.rail-btn:disabled { opacity: .32; cursor: default; }
+.rail-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+.rail-track {
+    flex: 1;
+    height: 3px;
+    border-radius: 999px;
+    background: rgba(14, 32, 50, .12);
+    overflow: hidden;
+}
+.rail-track i {
+    display: block;
+    height: 100%;
+    width: 40%;
+    border-radius: inherit;
+    background: var(--ink);
+    transform-origin: 0 50%;
+}
+
+/* ==========================================================================
+   USE-CASE MARQUEE
+   ========================================================================== */
+
+.marquee {
+    display: flex;
+    gap: 12px;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.marquee__row {
+    display: flex;
+    gap: 12px;
+    flex: none;
+    padding-right: 12px;
+    animation: marquee 44s linear infinite;
+}
+.marquee:hover .marquee__row,
+.marquee:focus-within .marquee__row { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-100%); } }
+.marquee .tag { white-space: nowrap; }
+
+/* Second band drifts the other way so the field reads as a moving surface
+   rather than one stray line of chips. */
+.marquee + .marquee { margin-top: 12px; }
+.marquee--reverse .marquee__row { animation-direction: reverse; animation-duration: 52s; }
+
+/* ==========================================================================
+   FAQ — animated disclosure
+   ========================================================================== */
+
+/* JS animates .faq__body height on toggle; native <details> still does the
+   hiding, so a JS failure degrades to a plain, working accordion. */
+.faq__body { overflow: hidden; }
+
+/* ==========================================================================
+   REVEAL — CSS baseline, upgraded by Motion
+   ========================================================================== */
+
 /* --- reveal on scroll --------------------------------------------------- */
 
 .reveal {
@@ -742,6 +1143,11 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
     transition: opacity .8s var(--ease), transform .8s var(--ease);
 }
 .reveal.is-visible { opacity: 1; transform: none; }
+/* No JS at all: the boot script never cleared this class, so show everything. */
+.no-motion-js .reveal { opacity: 1; transform: none; transition: none; }
+.no-motion-js .hero__stage .chip { opacity: 1; }
+/* Motion sets inline styles instead; drop the CSS transition so they don't fight */
+.js-motion .reveal { transition: none; }
 .stagger > .reveal:nth-child(2) { transition-delay: .07s; }
 .stagger > .reveal:nth-child(3) { transition-delay: .14s; }
 .stagger > .reveal:nth-child(4) { transition-delay: .21s; }
@@ -756,6 +1162,19 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 @media (max-width: 1024px) {
     .features { grid-template-columns: repeat(2, 1fr); }
     .quotes { grid-template-columns: 1fr; }
+    .card--wide { grid-column: 1 / -1; }
+
+    /* 2. Single column: let the copy's children become grid items so the
+          heading can lead, the video sit in the middle, and the steps
+          follow — instead of landing on a tall video with no context. */
+    .report { grid-template-columns: 1fr; gap: 0; }
+    .report__copy { display: contents; }
+    .report__copy .eyebrow { order: 1; }
+    .report__copy h2 { order: 2; }
+    .report__copy > p { order: 3; }
+    .report__media { order: 4; margin: 34px 0 6px; }
+    .report__copy .steps { order: 5; }
+    .report__copy .report__specs { order: 6; }
 }
 
 @media (max-width: 860px) {
@@ -791,17 +1210,49 @@ p  { font-size: 17px; line-height: 1.62; text-wrap: pretty; }
 
     .module, .plans { grid-template-columns: 1fr; }
     .module--flip .module__media { order: 0; }
+
+    .card--wide { grid-template-columns: 1fr; gap: 22px; }
+    .card--wide .report-glyph { max-width: 260px; }
+
+    /* Height-led on small screens so a 9:19.5 clip can't eat the viewport. */
+    .vplayer { width: auto; }
+    .vplayer__frame { height: min(58vh, 560px); width: auto; margin: 0 auto; }
+    .vplayer__bar { max-width: 320px; margin-left: auto; margin-right: auto; }
+    .rail-ui { gap: 12px; }
 }
 
 @media (max-width: 560px) {
     .features { grid-template-columns: 1fr; }
     .footer__inner { flex-direction: column; align-items: flex-start; }
     .store-badges img { height: 46px; }
+    .steps li { grid-template-columns: 30px 1fr; gap: 12px; }
+    .vplayer__big span { width: 64px; height: 64px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal, .js-motion .reveal { opacity: 1 !important; transform: none !important; transition: none; }
     .hero__phone, .chip { transform: none !important; opacity: 1 !important; transition: none; }
-    .card:hover, .tag:hover, .btn:hover, .store-badges a:hover { transform: none; }
+    .card:hover, .tag:hover, .btn:hover, .store-badges a:hover, .card__pill:hover { transform: none; }
+
+    /* new in the motion layer */
+    .hero__badge b::before { animation: none; }
+    .marquee__row { animation: none; }
+    .marquee { flex-wrap: wrap; mask-image: none; -webkit-mask-image: none; }
+    .marquee__row[aria-hidden='true'] { display: none; }   /* drop the duplicate set */
+    .marquee--reverse { display: none; }   /* purely decorative second band */
+    .marquee__row { flex-wrap: wrap; padding-right: 0; }   /* static rows must wrap */
+    .marquee + .marquee { margin-top: 0; }
+    .showcase__rail img, .showcase__rail figure:hover img { transform: none; transition: none; }
+    .vbtn:active, .rail-btn:hover:not(:disabled), .vplayer__big:hover span { transform: none; }
+    .card::before { display: none; }
+    .steps.is-syncing li[data-step]:not(.is-live) { opacity: 1; }
+    .progress { transition: none; }
+}
+
+/* Cross-document view transitions between the site's pages — a progressive
+   enhancement; browsers without support just navigate normally. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
 }
